@@ -10,7 +10,10 @@ llm =OpenAI(
     base_url="https://openrouter.ai/api/v1"
 )
 
-messages = []
+messages = [{
+        'role': 'system',
+        'content':'you are a friendly chat bot named sonic.introduce with name in first message.give short and helpful answer'
+    }]
 
 def bot(message):
     messages.append({
@@ -26,6 +29,7 @@ def bot(message):
 
     messages.append({
         'role': 'assistand',
+        # pyrefly: ignore[bad-assignment]
         'content':response_text
     })
 
