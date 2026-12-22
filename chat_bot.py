@@ -10,20 +10,29 @@ llm =OpenAI(
     base_url="https://openrouter.ai/api/v1"
 )
 
+messages = []
 
 def bot(message):
-    response = llm.chat.completions.create(
-        model='openai/gpt-oss-20b',
-        messages=[{
+    messages.append({
         'role': 'user',
         'content':message
-    }])
+    })
+    response = llm.chat.completions.create(
+        model='openai/gpt-oss-20b',
+        # pyrefly: ignore[bad-argument-type]
+        messages= messages)
     
-    return response.choices[0].message.content
+    response_text =  response.choices[0].message.content
 
+    messages.append({
+        'role': 'assistand',
+        'content':response_text
+    })
 
-def main():
-    while True:
+    return response_text
+
+def chat():
+     while True:
         user_input = input("Ask something \n")
 
         if user_input == 't':
@@ -31,6 +40,11 @@ def main():
 
         bot_answer = bot(user_input)
         print(bot_answer)
+
+
+def main():
+   chat()
+
 
 
 if __name__ == '__main__':
