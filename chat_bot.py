@@ -1,7 +1,25 @@
+import dotenv
+from os import getenv
+from openai import OpenAI
+
+dotenv.load_dotenv()
+
+
+llm =OpenAI(
+    api_key=getenv('OPENROUTER_API_KEY'),
+    base_url="https://openrouter.ai/api/v1"
+)
+
 
 def bot(message):
-    answer = "bot:Hello.how can i help you"
-    return answer
+    response = llm.chat.completions.create(
+        model='openai/gpt-oss-20b',
+        messages=[{
+        'role': 'user',
+        'content':message
+    }])
+    
+    return response.choices[0].message.content
 
 
 def main():
