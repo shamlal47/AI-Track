@@ -23,9 +23,14 @@ def bot(message):
 
 
 def main():
-    user_input = input("Ask something")
-    bot_answer = bot(user_input)
-    print(bot_answer)
+    while True:
+        user_input = input("Ask something \n")
+
+        if user_input == 't':
+            break
+
+        bot_answer = bot(user_input)
+        print(bot_answer)
 
 
 if __name__ == '__main__':
