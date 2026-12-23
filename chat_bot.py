@@ -14,8 +14,10 @@ messages = [{
         'role': 'system',
         'content':'you are a friendly chat bot named sonic.introduce with name in first message.give short and helpful answer'
     }]
+total_tokens = 0
 
 def bot(message):
+    global total_tokens
     messages.append({
         'role': 'user',
         'content':message
@@ -32,7 +34,9 @@ def bot(message):
         # pyrefly: ignore[bad-assignment]
         'content':response_text
     })
-
+    # pyrefly: ignore[missing-attribute]
+    total_tokens = total_tokens + response.usage.total_tokens
+    
     return response_text
 
 def chat():
@@ -48,6 +52,7 @@ def chat():
 
 def main():
    chat()
+   print(total_tokens)
 
 
 
