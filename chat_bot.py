@@ -17,6 +17,8 @@ class ChatBot:
         'content':'you are a friendly chat bot named sonic.introduce with name in first message.give short and helpful answer'
     }]
         self.total_tokens = 0
+        self.input_tokens = 0
+        self.output_tokens = 0
 
     def bot(self,message):
     
@@ -36,8 +38,10 @@ class ChatBot:
         # pyrefly: ignore[bad-assignment]
         'content':response_text
         })
-    # pyrefly: ignore[missing-attribute]
-        self.total_tokens += response.usage.total_tokens
+        if response.usage is not None:
+            self.total_tokens += response.usage.total_tokens
+            self.input_tokens += response.usage.prompt_tokens
+            self.output_tokens += response.usage.completion_tokens
     
         return response_text
 
