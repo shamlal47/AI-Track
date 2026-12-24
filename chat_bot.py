@@ -59,6 +59,7 @@ class ChatBot:
 def main():
    bot = ChatBot()
    bot.chat()
+   bot.report()
    
 
 
