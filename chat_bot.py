@@ -1,6 +1,7 @@
 import dotenv
 from os import getenv
 from openai import OpenAI
+import tiktoken
 
 dotenv.load_dotenv()
 
